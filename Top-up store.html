@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Destiny's Free Fire Top-Up</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: #2c3e50;
+    }
+
+    .section {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 500px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #27ae60;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #219150;
+    }
+
+    .account {
+      background: #ecf0f1;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-left: 5px solid #2980b9;
+    }
+
+    .sold {
+      background-color: #f1c40f;
+      color: black;
+      font-weight: bold;
+    }
+
+    .wa-button {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 10px;
+      background-color: #25D366;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🔥 Destiny's Free Fire Store 🔥</h1>
+
+  <div class="section">
+    <h2>💎 Top-Up Diamonds</h2>
+    <form onsubmit="orderTopup(); return false;">
+      <label for="username">Free Fire UID</label>
+      <input type="number" id="username" placeholder="Enter your Free Fire ID" required />
+
+      <label for="amount">Diamonds Amount</label>
+      <select id="amount" required>
+        <option value="">Select Diamonds</option>
+        <option value="100 Diamonds - ₦1,700">100 Diamonds – ₦1,700</option>
+        <option value="210 Diamonds - ₦3,400">210 Diamonds – ₦3,400</option>
+        <option value="530 Diamonds - ₦8,300">530 Diamonds – ₦8,300</option>
+        <option value="1080 Diamonds - ₦16,500">1080 Diamonds – ₦16,500</option>
+      </select>
+
+      <label for="phone">Phone Number (WhatsApp)</label>
+      <input type="number" id="phone" placeholder="08123456789" required />
+
+      <button type="submit">Order Now on WhatsApp</button>
+      <div id="output"></div>
+    </form>
+  </div>
+
+  <div class="section">
+    <h2>🛒 Free Fire Accounts for Sale</h2>
+
+    <div class="account">
+      <p><strong>Level 65 - Elite Pass + Scar Megaladon</strong><br>Price: ₦8,000</p>
+      <a class="wa-button" href="https://wa.me/2348111901148?text=I want to buy Level 65 account with Scar Megaladon for ₦8,000" target="_blank" onclick="return confirmOrder()">Buy Now</a>
+    </div>
+
+    <div class="account sold">
+      <p><strong>Level 72 - 100+ Skins + CR7</strong><br>Status: SOLD</p>
+    </div>
+
+    <div class="account">
+      <p><strong>Level 55 - 50+ Bundles + Diamonds inside</strong><br>Price: ₦6,500</p>
+      <a class="wa-button" href="https://wa.me/2348111901148?text=I want to buy Level 55 account with bundles for ₦6,500" target="_blank" onclick="return confirmOrder()">Buy Now</a>
+    </div>
+  </div>
+
+  <script>
+    function orderTopup() {
+      const username = document.getElementById("username").value.trim();
+      const amount = document.getElementById("amount").value;
+      const phone = document.getElementById("phone").value.trim();
+
+ const phoneRegex = /^(070|080|081|090|091)\d{8}$/;
+
+if (phone.length !== 11 || !phoneRegex.test(phone)) {
+  alert("Phone number must be 11 digits and start with 070, 080, etc.");
+  return;
+}
+
+      if (username === "" || amount === "" || phone === "") {
+        alert("Please fill in all fields");
+        return;
+      }
+
+      const msg = `Hi, I want to top-up ${amount} for my Free Fire ID: ${username}. My WhatsApp number is ${phone}.`;
+      const encodedMsg = encodeURIComponent(msg);
+      const link = `https://wa.me/2348111901148?text=${encodedMsg}`;
+
+      document.getElementById("output").innerHTML = `<a class="wa-button" href="${link}" target="_blank">Click here to complete order on WhatsApp</a>`;
+      
+      document.querySelector("form").reset();
+    }
+
+    function confirmOrder() {
+      return confirm("Do you want to continue to WhatsApp to order this account?");
+    }
+  </script>
+</body>
+</html>
